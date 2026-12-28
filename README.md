@@ -75,8 +75,15 @@ Add this action to your workflow:
 
 ```yaml
 - name: Jest Coverage Comment
-  uses: MishaKav/jest-coverage-comment@main
+  uses: MishaKav/jest-coverage-comment@v1
 ```
+
+> **Which version to use**
+>
+> - `@v1` gets new features and fixes automatically. The tag moves with every release.
+> - `@v1.0.38` (an exact version) never changes. Releases since v1.0.32 are [immutable](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases), so the tag can't be moved to different code. Dependabot can open update pull requests for it.
+> - If your organization requires it, you can also pin the full commit SHA of a release.
+> - Avoid `@main`. It runs the latest commit, even if it was not released yet.
 
 <details>
 <summary>📖 Complete workflow example</summary>
@@ -111,7 +118,7 @@ jobs:
         run: npx jest --coverage --coverageReporters json-summary
 
       - name: Jest Coverage Comment
-        uses: MishaKav/jest-coverage-comment@main
+        uses: MishaKav/jest-coverage-comment@v1
 ```
 
 </details>
@@ -211,7 +218,7 @@ jobs:
       - name: Run tests with coverage
         run: npx jest --coverage --coverageReporters json-summary
       - name: Jest Coverage Comment
-        uses: MishaKav/jest-coverage-comment@main
+        uses: MishaKav/jest-coverage-comment@v1
 ```
 
 This will create a comment showing coverage percentage with a badge and summary table.
@@ -225,7 +232,7 @@ This will create a comment showing coverage percentage with a badge and summary 
 
 ```yaml
 - name: Jest Coverage Comment
-  uses: MishaKav/jest-coverage-comment@main
+  uses: MishaKav/jest-coverage-comment@v1
   with:
     github-token: ${{ secrets.GITHUB_TOKEN }}
     coverage-summary-path: ./coverage/coverage-summary.json
@@ -273,7 +280,7 @@ Workflow:
   run: npx jest --coverage
 
 - name: Jest Coverage Comment
-  uses: MishaKav/jest-coverage-comment@main
+  uses: MishaKav/jest-coverage-comment@v1
   with:
     coverage-summary-path: ./coverage/coverage-summary.json
 ```
@@ -294,7 +301,7 @@ Workflow:
   run: npx jest --coverage | tee ./coverage.txt && exit ${PIPESTATUS[0]}
 
 - name: Jest Coverage Comment
-  uses: MishaKav/jest-coverage-comment@main
+  uses: MishaKav/jest-coverage-comment@v1
   with:
     coverage-path: ./coverage.txt
     coverage-title: Detailed Coverage Report
@@ -336,7 +343,7 @@ Workflow:
   run: npx jest --coverage
 
 - name: Jest Coverage Comment
-  uses: MishaKav/jest-coverage-comment@main
+  uses: MishaKav/jest-coverage-comment@v1
   with:
     junitxml-path: ./coverage/junit.xml
     junitxml-title: Test Results
@@ -357,7 +364,7 @@ Requires `junitxml-path` (or `multiple-junitxml-files`), see [JUnit Test Report]
 
 ```yaml
 - name: Jest Coverage Comment
-  uses: MishaKav/jest-coverage-comment@main
+  uses: MishaKav/jest-coverage-comment@v1
   with:
     junitxml-path: ./coverage/junit.xml
     junitxml-title: Test Results
@@ -413,7 +420,7 @@ With `multiple-junitxml-files`, a separate collapsible section is added for ever
     cd packages/shared && npm test -- --coverage --coverageDirectory ../../coverage/shared
 
 - name: Jest Coverage Comment
-  uses: MishaKav/jest-coverage-comment@main
+  uses: MishaKav/jest-coverage-comment@v1
   with:
     multiple-files: |
       Frontend, ./coverage/frontend/coverage-summary.json
@@ -451,7 +458,7 @@ steps:
   - run: npm ci
   - run: npm test -- --coverage
   - name: Jest Coverage Comment
-    uses: MishaKav/jest-coverage-comment@main
+    uses: MishaKav/jest-coverage-comment@v1
     with:
       unique-id-for-comment: node-${{ matrix.node-version }}
       title: Coverage Report (Node.js ${{ matrix.node-version }})
@@ -486,7 +493,7 @@ jobs:
       - name: Run tests with coverage
         run: npx jest --coverage --coverageReporters json-summary
       - name: Jest Coverage Comment
-        uses: MishaKav/jest-coverage-comment@main
+        uses: MishaKav/jest-coverage-comment@v1
         with:
           issue-number: ${{ github.event.inputs.pr_number }}
 ```
@@ -504,7 +511,7 @@ jobs:
 
 ```yaml
 - name: Jest Coverage Comment
-  uses: MishaKav/jest-coverage-comment@main
+  uses: MishaKav/jest-coverage-comment@v1
   with:
     report-only-changed-files: true
     title: Coverage for Changed Files
@@ -540,7 +547,7 @@ jobs:
 
       - name: Jest Coverage Comment
         id: coverage
-        uses: MishaKav/jest-coverage-comment@main
+        uses: MishaKav/jest-coverage-comment@v1
         with:
           hide-comment: true
 
@@ -566,7 +573,7 @@ jobs:
 ```yaml
 - name: Jest Coverage Comment
   id: coverage
-  uses: MishaKav/jest-coverage-comment@main
+  uses: MishaKav/jest-coverage-comment@v1
 
 - name: Dynamic Badges
   uses: Schneegans/dynamic-badges-action@v1.7.0
@@ -594,7 +601,7 @@ For large coverage reports that might exceed GitHub's comment size limits:
 
 ```yaml
 - name: Jest Coverage Comment
-  uses: MishaKav/jest-coverage-comment@main
+  uses: MishaKav/jest-coverage-comment@v1
   with:
     hide-summary: true # Show only badge and test results
     report-only-changed-files: true # Only show changed files
@@ -749,7 +756,7 @@ collectCoverageFrom: ['src/**/*.{js,ts}', '!src/**/*.test.{js,ts}']
 - Use `issue-number` input to specify the target PR:
   ```yaml
   - name: Jest Coverage Comment
-    uses: MishaKav/jest-coverage-comment@main
+    uses: MishaKav/jest-coverage-comment@v1
     with:
       issue-number: 123 # Replace with actual PR number
   ```

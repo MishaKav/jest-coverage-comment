@@ -33,7 +33,7 @@ body:
       description: Show how you'd use it
       placeholder: |
         ```yaml
-        - uses: MishaKav/jest-coverage-comment@main
+        - uses: MishaKav/jest-coverage-comment@v1
           with:
             new-option: value
         ```
