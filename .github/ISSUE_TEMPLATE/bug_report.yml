@@ -24,7 +24,7 @@ body:
       description: Paste your workflow configuration (optional but helpful)
       placeholder: |
         ```yaml
-        - uses: MishaKav/jest-coverage-comment@main
+        - uses: MishaKav/jest-coverage-comment@v1
           with:
             ...
         ```

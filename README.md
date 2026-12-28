@@ -81,12 +81,8 @@ Add this action to your workflow:
 > **Which version to use**
 >
 > - `@v1` gets new features and fixes automatically. The tag moves with every release.
-> - An exact commit never changes until you change it. This is the safest option, and Dependabot can still open update pull requests for it:
->
->   ```yaml
->   uses: MishaKav/jest-coverage-comment@7032bf8e71aa2b267b6b143be3c4480b625c2b12 # v1.0.38
->   ```
->
+> - `@v1.0.38` (an exact version) never changes. Releases since v1.0.32 are [immutable](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases), so the tag can't be moved to different code. Dependabot can open update pull requests for it.
+> - If your organization requires it, you can also pin the full commit SHA of a release.
 > - Avoid `@main`. It runs the latest commit, even if it was not released yet.
 
 <details>
